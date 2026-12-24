@@ -4,8 +4,11 @@ import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -33,19 +36,61 @@ public class Program {
 		
 		driver.get("https://testautomationpractice.blogspot.com/");
 
-		driver.findElement(By.xpath("//input[@id='name']")).sendKeys("Vinay");
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+
+WebElement name = wait.until(
+    ExpectedConditions.visibilityOfElementLocated(
+        By.xpath("//input[@id='name']")
+    )
+);
+
+		name.sendKeys("Vinay");
+
+
+	WebElement email = wait.until(
+    ExpectedConditions.visibilityOfElementLocated(
+        By.xpath("//input[@id='email']")
+    )
+);
+		email.sendKeys("vinay.rajesh@gmail.com");
+
+	
+		WebElement ph = wait.until(
+    ExpectedConditions.visibilityOfElementLocated(
+        By.xpath("//input[@id='phone']")
+    )
+);
+		ph.sendKeys("9085643109");
+
 		
-		driver.findElement(By.xpath("//input[@id='email']")).sendKeys("vinay.rajesh@gmail.com");
+			WebElement area = wait.until(
+    ExpectedConditions.visibilityOfElementLocated(
+        By.xpath("//textarea[@id='textarea']")
+    )
+);
+		area.sendKeys("India");
+
 		
-		driver.findElement(By.xpath("//input[@id='phone']")).sendKeys("9085643109");
 		
-		driver.findElement(By.xpath("//textarea[@id='textarea']")).sendKeys("India");
+				WebElement gender = wait.until(
+    ExpectedConditions.visibilityOfElementLocated(
+        By.xpath("//input[@id='male']")
+    )
+);
+		gender.click();
+
 		
-		driver.findElement(By.xpath("//input[@id='male']")).click();
+		
+		
 		
 		for(int i=1;i<=7;i++) {
 			
-			driver.findElement(By.xpath("//label[text()='Days:']/following-sibling::div["+i+"]/input")).click();
+			WebElement day = wait.until(
+    ExpectedConditions.visibilityOfElementLocated(
+        By.xpath("//label[text()='Days:']/following-sibling::div["+i+"]/input")
+    )
+);
+			day.click();
 			
 			i=i+1;
 			
