@@ -1,9 +1,13 @@
 name: Test automation job
-on:
-    push:
-        branches:
-            - main
 
+on:
+    schedule:
+    - cron: '0 7 25 12 5' # Runs every day at midnight  
+
+    #push:
+        #branches:
+            #- main
+    workflow_dispatch:
 
 jobs:
         Running-Selenium-tests-job:
