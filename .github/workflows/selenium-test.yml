@@ -11,10 +11,10 @@ jobs:
                   uses: actions/checkout@v7
                 - name: verify the downloaded code
                   run: ls -la
-                - name: Perform Maven Build
-                  run: mvn clean build
-                - name: Run Selenium tests
-                  run: mvn clean test
+                - name: Maven clean
+                  run: mvn clean 
+                - name: Execute Selenium tests
+                  run: mvn  test
                 
 
                         
