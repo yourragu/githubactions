@@ -20,7 +20,7 @@ jobs:
                 - name: Execute Selenium tests
                   run: mvn  test
                 - name: Build docker image
-                  run: docker build -t yourragu/githubactions:selenium-test
+                  run: docker build -t yourragu/githubactions:selenium-test .
                 - name: Push docker image to DockerHub
                   uses: docker/build-push-action@v5
                   with:
