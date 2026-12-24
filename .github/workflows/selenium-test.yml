@@ -2,15 +2,20 @@ name: Test automation job
 on:
     workflow_dispatch:
 
+
 jobs:
-        build-and-test-job:
+        Running-Selenium-tests-job:
                 runs-on: ubuntu-latest
                 steps:
-                 - name: Perform Maven Clean
-                   run: mvn clean install
-                 - name: Run Selenium tests
-                   run: mvn test
-                 
+                - name: Checkout github code
+                  uses: actions/checkout@v7
+                - name: verify the downloaded code
+                  run: ls -la
+                - name: Perform Maven Build
+                  run: mvn clean build
+                - name: Run Selenium tests
+                  run: mvn clean test
+                
 
                         
   
